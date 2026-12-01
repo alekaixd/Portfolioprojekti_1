@@ -1,9 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 public class ReelManager : MonoBehaviour
 {
+    public PanelRenderer m_panelRenderer;
+    public Button spinButton;
+
     public Sprite[] sprites;
     public List<ReelController> reels;
 
@@ -47,8 +51,22 @@ public class ReelManager : MonoBehaviour
         }
 
     }
+    
+    private void OnEnable()
+    {
+        m_panelRenderer = GameObject.Find("PanelRenderer").GetComponent<PanelRenderer>();
+        m_panelRenderer.RegisterUIReloadCallback(OnUIReload);
+    }
 
-    public void OnSpin(InputAction.CallbackContext context)
+    private void OnDisable() => m_panelRenderer.UnregisterUIReloadCallback(OnUIReload);
+
+    void OnUIReload(PanelRenderer pr, VisualElement root, int version)
+    {
+        spinButton = root.Q<Button>("SpinButton");
+        spinButton.RegisterCallback<MouseUpEvent>((evt) => spinReels());
+    }
+
+    public void spinReels()
     {
         if (!isSpinning)
         {
@@ -65,6 +83,12 @@ public class ReelManager : MonoBehaviour
                 //Debug.Log(reel.result);
             }
         }
+    }
+
+
+    public void OnSpin(InputAction.CallbackContext context)
+    {
+        spinReels();
     }
 
     public void Test(InputAction.CallbackContext context)
