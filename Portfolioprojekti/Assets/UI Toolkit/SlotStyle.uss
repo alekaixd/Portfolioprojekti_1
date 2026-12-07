@@ -1,12 +1,11 @@
 :root {
     /* tee paremmin */
-    background-color: #676767;
     align-items: center;
     justify-content: center;
 }
 
 .slot-container {
-    background-color: #575757;
+    background-color: #c5d1ce;
     margin-top: 5%;
     margin-bottom: 5%;
     width: 70%;
@@ -15,7 +14,7 @@
 }
 
 .playfield {
-    background-color: #919191;
+    background-color: #f7eccb;
     margin: 3%;
     margin-bottom: 0%;
     flex-direction: row;
@@ -34,6 +33,7 @@
 }
 
 .icon-holder {
+    background-color: transparent;
     width: 100%;
     flex-grow: 1;
     flex-shrink: 0;
@@ -43,6 +43,7 @@
 .icon {
     width: 100%;
 
+    background-color: transparent;
     flex-grow: 1;
     flex-shrink: 0;
 
@@ -111,13 +112,9 @@
     align-items: center;
 }
 
-.left-button {
-    
-}
+.left-button {}
 
-.right-button {
-    
-}
+.right-button {}
 
 .button-value {
     -unity-text-align: middle-center;

@@ -1,17 +1,19 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 
 public class ReelManager : MonoBehaviour
 {
-    public PanelRenderer m_panelRenderer;
-    public Button spinButton;
+    private PanelRenderer m_panelRenderer;
+    private Button spinButton;
 
     public Sprite[] sprites;
+    public Sprite[] blurredSprites;
     public List<ReelController> reels;
 
-    public SlotMachine slotMachine;
+    private SlotMachine slotMachine;
 
     public InputActionAsset inputActions;
     private InputAction spinAction;
@@ -20,7 +22,6 @@ public class ReelManager : MonoBehaviour
     [SerializeField] private float spinSpeed;
 
     public bool isSpinning = false;
-    public bool[] reelSpinState = new bool[5];
 
     void Awake()
     {
@@ -51,7 +52,7 @@ public class ReelManager : MonoBehaviour
         }
 
     }
-    
+
     private void OnEnable()
     {
         m_panelRenderer = GameObject.Find("PanelRenderer").GetComponent<PanelRenderer>();
@@ -63,50 +64,52 @@ public class ReelManager : MonoBehaviour
     void OnUIReload(PanelRenderer pr, VisualElement root, int version)
     {
         spinButton = root.Q<Button>("SpinButton");
-        spinButton.RegisterCallback<MouseUpEvent>((evt) => spinReels());
+        spinButton.RegisterCallback<MouseUpEvent>((evt) => SpinReels());
     }
 
-    public void spinReels()
+    private void SpinReels()
     {
         if (!isSpinning)
         {
-            isSpinning = true;
-
-            int[] resultArr = slotMachine.SpinReels();
-            int i = 0;
-            foreach (ReelController reel in reels)
-            {
-                reel.currentState = reel.spinState;
-                reel.result = resultArr[i];
-                reelSpinState[i] = true;
-                i++;
-                //Debug.Log(reel.result);
-            }
+            StartCoroutine(SpinReelsCoroutine(slotMachine.SpinReels()));
         }
     }
 
+    private IEnumerator SpinReelsCoroutine(int[] resultArr, float betweenStartTime = 0.1f)
+    {
+        isSpinning = true;
+        int i = 0;
+        // start the spin for each reel
+        foreach (ReelController reel in reels)
+        {
+            reel.StartSpinning();
+            reel.result = resultArr[i];
+            i++;
+            //Debug.Log(reel.result);
+            yield return new WaitForSeconds(betweenStartTime);
+        }
+
+        yield return new WaitForSeconds(1);
+        //stop the spin for each reel
+        foreach (ReelController reel in reels)
+        {
+            reel.stopSpinning();
+            yield return new WaitForSeconds(1);
+        }
+        yield return new WaitForSeconds(0.2f);
+        isSpinning = false;
+    }
 
     public void OnSpin(InputAction.CallbackContext context)
     {
-        spinReels();
+        SpinReels();
     }
 
     public void Test(InputAction.CallbackContext context)
     {
         if (!isSpinning)
         {
-            isSpinning = true;
-
-            int[] resultArr = slotMachine.ForceWin(6, 3, AppConstants.paylines[5]);
-            int i = 0;
-            foreach (ReelController reel in reels)
-            {
-                reel.currentState = reel.spinState;
-                reel.result = resultArr[i];
-                reelSpinState[i] = true;
-                i++;
-                //Debug.Log(reel.result);
-            }
+            StartCoroutine(SpinReelsCoroutine(slotMachine.ForceWin(0, 5, AppConstants.paylines[6])));
         }
     }
 }

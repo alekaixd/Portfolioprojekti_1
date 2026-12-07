@@ -91,10 +91,17 @@ public class SlotMachine
     {
         foreach (int[] winline in AppConstants.paylines)
         {
+
+            //this shit sucks man i hate it
+
             int symbol = spinMatrix[0][winline[0]];
             for (int i = 1; i < 5; i++) //starting from 1 cuz we always check the first icon in symbol
             {
-                if (spinMatrix[i][winline[i]] != symbol && i >= 3)
+                if (spinMatrix[i][winline[i]] == 8 && i != 4) // magic number 8 = wild symbol
+                {
+                    continue;
+                }
+                else if (spinMatrix[i][winline[i]] != symbol && i >= 3)
                 {
                     _WinMoney(symbol, i);
                     break;
@@ -116,7 +123,7 @@ public class SlotMachine
     {
         int amount = AppConstants.paytable[symbol, inARow - 1];
         // std::cout << "you won " << amount << std::endl;
-        Debug.Log($"You won {amount} with {inARow} symbol {symbol}'s in a row");
+        Debug.Log($"You won {amount}! \nIn a row: {inARow} | symbol: {symbol}");
         return amount;
     }
 }

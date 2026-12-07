@@ -29,7 +29,7 @@ public class SpinState : IReelState
 
     public void ToSpinState()
     {
-        
+
     }
 
     public void ToStandbyState()
@@ -39,6 +39,7 @@ public class SpinState : IReelState
     public void ToStopState()
     {
         reelController.currentState = reelController.stopState;
+        reelController.currentIcon = WrapIndex(reelController.result - 4, reelController.iconArray.Length);
         scrollDistance = 0;
         lastStepIndex = 0;
     }
@@ -63,30 +64,14 @@ public class SpinState : IReelState
         }
 
         //kammotus
-        reelController.icons[reelController.visibleIcons].style.backgroundImage = Background.FromSprite(reelController.reelManager.sprites[reelController.iconArray[nextIcon]]);
-        
-        // katso onko seuraavan cyclin iconi reelController.result ja voiko pysähtyöä
-        if ((reelController.currentIcon + 3) % reelController.iconArray.Length == reelController.result && CanReelStop(reelController.reelIndex))
-        {
-            ToStopState();
-        } 
+        reelController.icons[reelController.visibleIcons].style.backgroundImage = Background.FromSprite(reelController.reelManager.blurredSprites[reelController.iconArray[nextIcon]]);
     }
-    
-    private bool CanReelStop(int reelIndex)
+
+    ///<summary>
+    ///Takes in a value and clamp range eg. -2 and 100 and wraps it to 100-2.
+    ///</summary>
+    private int WrapIndex(int value, int max)
     {
-        if(reelIndex == 0)
-        {
-            reelController.reelManager.reelSpinState[reelIndex] = false;
-            return true;
-        }
-        for(int i = 0; i < reelIndex; i++)
-        {
-            if(reelController.reelManager.reelSpinState[i] == true)
-            {
-                return false;
-            }
-        }
-        reelController.reelManager.reelSpinState[reelIndex] = false;
-        return true;
+        return (value % max + max) % max;
     }
 }

@@ -6,19 +6,19 @@ using System.Collections.Generic;
 public class ReelController : MonoBehaviour
 {
     public PanelRenderer m_panelRenderer;
-    public List<VisualElement> icons = new();
+    [System.NonSerialized] public List<VisualElement> icons = new();
 
-    [HideInInspector] public IReelState currentState;
-    [HideInInspector] public StandbyState standbyState;
-    [HideInInspector] public SpinState spinState;
-    [HideInInspector] public StopState stopState;
+    [HideInInspector, System.NonSerialized] public IReelState currentState;
+    [HideInInspector, System.NonSerialized] public StandbyState standbyState;
+    [HideInInspector, System.NonSerialized] public SpinState spinState;
+    [HideInInspector, System.NonSerialized] public StopState stopState;
 
     public VisualTreeAsset icon;
 
     public int reelIndex;
     public int visibleIcons = 3;
 
-    public VisualElement reel;
+    [System.NonSerialized] public VisualElement reel;
 
     public int[] iconArray = { };
     public int currentIcon = 1; // keskimmäisin iconi
@@ -89,4 +89,21 @@ public class ReelController : MonoBehaviour
         }
 
     }
+
+    public void StartSpinning()
+    {
+        if (currentState == standbyState)
+        {
+            currentState.ToSpinState();
+        }
+    }
+
+    public void stopSpinning()
+    {
+        if (currentState == spinState)
+        {
+            currentState.ToStopState();
+        }
+    }
+
 }

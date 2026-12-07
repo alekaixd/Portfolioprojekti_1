@@ -2810,13 +2810,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ReelManager
   sprites:
-  - {fileID: -3717208767352739922, guid: f321fbe92f2fafbc1b9cfef662c48161, type: 3}
-  - {fileID: 3869089830872016818, guid: 03a80507aab812c6e95629d763f6f39a, type: 3}
-  - {fileID: -8088562535063983670, guid: d5f46896a09519450b54951455d0e144, type: 3}
-  - {fileID: -6098811495627338115, guid: e3681e5513e31a39e85294a5237721b1, type: 3}
-  - {fileID: -6519123155424632109, guid: fc2b713c3c5a7cbfbbfe203df79a734e, type: 3}
-  - {fileID: 8508160298161557688, guid: d894fd6b0582115ea84a74aca18ff732, type: 3}
-  - {fileID: 7245144254209785967, guid: a59aabfbdfa0c4439bb4d23c0b058017, type: 3}
+  - {fileID: 21300000, guid: 3019be7640cdc4b87abc3202474eab1d, type: 3}
+  - {fileID: 21300000, guid: b3516c5cfd453b8dcb291dfd581a4002, type: 3}
+  - {fileID: 21300000, guid: 37540242f57c813099a2fbedbf546dbe, type: 3}
+  - {fileID: 21300000, guid: 7f4917aedbc9c2172b31c12b5fa5af4e, type: 3}
+  - {fileID: 21300000, guid: 9a516cdcf79d34556aa12bb30733ee71, type: 3}
+  - {fileID: 21300000, guid: 48127f0962d87e63987f9dba66cbc51e, type: 3}
+  - {fileID: 21300000, guid: 54f3754e043f16e3caaab8e2be119c75, type: 3}
+  - {fileID: 21300000, guid: 42eaf064e75735a379337cf9ee1e482c, type: 3}
+  - {fileID: 21300000, guid: dfe6f7f5333a46be183f8f5904427c53, type: 3}
+  blurredSprites:
+  - {fileID: 21300000, guid: 9c412eaed6953a70d80d7e9314a087f3, type: 3}
+  - {fileID: 21300000, guid: 3770e95d3b4a9c794848ad4c39d17d1c, type: 3}
+  - {fileID: 21300000, guid: f2e8bfdc0fa8c18088280df2413e0767, type: 3}
+  - {fileID: 21300000, guid: 1bcba428131169792b70345cd90c853f, type: 3}
+  - {fileID: 21300000, guid: 977087ae863bbb1a398e57a0e1f266c6, type: 3}
+  - {fileID: 21300000, guid: 8ca5e88c2407a02c5b6bf06ae9194b2a, type: 3}
+  - {fileID: 21300000, guid: 041a93a04b8a3fb3cafba584589b3075, type: 3}
+  - {fileID: 21300000, guid: 41901c9f7db68985892b76efb27b90b1, type: 3}
+  - {fileID: 21300000, guid: 38cab6196a8f8df57ae6ced0ebea5010, type: 3}
   reels:
   - {fileID: 1180023025}
   - {fileID: 1075149106}
@@ -2824,9 +2836,8 @@ MonoBehaviour:
   - {fileID: 2018354972}
   - {fileID: 1706852189}
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  spinSpeed: 10000
+  spinSpeed: 4000
   isSpinning: 0
-  reelSpinState: 0000000000y
 --- !u!1 &1706852188
 GameObject:
   m_ObjectHideFlags: 0

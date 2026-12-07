@@ -11,21 +11,21 @@ public class StandbyState : IReelState
 
     public void UpdateState()
     {
-        
+
     }
-    
+
     public void ToSpinState()
     {
-        
+        reelController.currentState = reelController.spinState;
     }
-    
+
     public void ToStandbyState()
     {
-        
+
     }
     public void ToStopState()
     {
-        
+
     }
 
 }
